@@ -1387,10 +1387,14 @@ open.</p>
 </span></code></pre></div>
 <p>Restoring attention does almost nothing, while restoring the first feed-forward
 network restores the answer. The first guess was wrong. Checking each attention head
-separately agrees:</p>
+separately agrees that no single head matters as much as that network:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">heads</span> <span class="o">=</span> <span class="n">patcher</span><span class="o">.</span><span class="n">patch_all_heads</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">corrupted</span><span class="p">)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">heads</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>  <span class="c1"># under 0.02: no single head matters here</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">heads</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>  <span class="c1"># the largest head effect, well under the network's 0.99</span>
 </span></code></pre></div>
+<p>Individual heads can still push the answer up or down, and cancel out across their
+layer, which is why the layer's total stays near 0. How large those single-head
+effects get depends on tiny numerical details of training, down to the PyTorch
+version, so read them as a demonstration of the tool rather than as a finding.</p>
 <hr />
 <h2 id="step-5-confirm-with-a-different-method">Step 5: Confirm with a different method<a class="headerlink" href="#step-5-confirm-with-a-different-method" title="Permanent link">&para;</a></h2>
 <p>One method can mislead you, so test the finding a second way. Ablation switches a
