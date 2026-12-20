@@ -62,12 +62,17 @@ for component in ("attn", "ffn"):
 
 Restoring attention does almost nothing, while restoring the first feed-forward
 network restores the answer. The first guess was wrong. Checking each attention head
-separately agrees:
+separately agrees that no single head matters as much as that network:
 
 ```python
 heads = patcher.patch_all_heads(ids, corrupted)
-print(heads.effects.abs().max())  # under 0.02: no single head matters here
+print(heads.effects.abs().max())  # the largest head effect, well under the network's 0.99
 ```
+
+Individual heads can still push the answer up or down, and cancel out across their
+layer, which is why the layer's total stays near 0. How large those single-head
+effects get depends on tiny numerical details of training, down to the PyTorch
+version, so read them as a demonstration of the tool rather than as a finding.
 
 ---
 
