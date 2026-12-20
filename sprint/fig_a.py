@@ -2,7 +2,7 @@
 
     python sprint/fig_a.py
 
-Writes sprint/figures/a1_tolerance.png and sprint/figures/a1_heads.png.
+Writes sprint/figures/a1_tolerance.png, a1_heads.png and a3_mechanism.png.
 """
 
 from __future__ import annotations
@@ -74,10 +74,46 @@ def heads_figure() -> None:
     fig.savefig(FIGURES / "a1_heads.png", dpi=150)
 
 
+def mechanism_figure() -> None:
+    """Variant similarity by layer, and recovery when one term after layer 0 is patched."""
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.8))
+    names = ["embed", "L0", "L1", "L2", "L3", "L4", "L5"]
+    colors = {"gpt2": "#4c72b0", "pythia-160m": "#dd8452"}
+    for model in MODELS:
+        a3 = load("a3", model)
+        if a3 is None:
+            continue
+        sim = a3["similarity"]
+        values = [sim[n]["value"] for n in names]
+        errors = [[sim[n]["value"] - sim[n]["low"] for n in names], [sim[n]["high"] - sim[n]["value"] for n in names]]
+        left.errorbar(range(len(names)), values, yerr=errors, marker="o", capsize=3, label=model, color=colors[model])
+        patch = a3["patching"]
+        parts = ["embed", "attn0", "mlp0", "all"]
+        offset = -0.2 if model == "gpt2" else 0.2
+        right.bar([i + offset for i in range(len(parts))], [patch[f"R_{p}"]["value"] for p in parts], width=0.4,
+                  yerr=[[patch[f"R_{p}"]["value"] - patch[f"R_{p}"]["low"] for p in parts],
+                        [patch[f"R_{p}"]["high"] - patch[f"R_{p}"]["value"] for p in parts]],
+                  capsize=3, label=model, color=colors[model])
+    left.set_xticks(range(len(names)))
+    left.set_xticklabels(["raw\nembed"] + [f"after\nlayer {i}" for i in range(6)], fontsize=8)
+    left.set_ylabel("variant similarity minus other words")
+    left.set_title("Variants become similar in layer 0")
+    left.legend(fontsize=8)
+    right.set_xticks(range(4))
+    right.set_xticklabels(["direct\nembedding", "attention 0", "MLP 0", "all three\n(check = 1)"], fontsize=8)
+    right.axhline(1, color="black", linewidth=0.6, linestyle="--")
+    right.set_ylabel("recovery R of the VARIANT-SAME gap")
+    right.set_title("Patching one term after layer 0")
+    right.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "a3_mechanism.png", dpi=150)
+
+
 def main() -> None:
     FIGURES.mkdir(exist_ok=True)
     tolerance_figure()
     heads_figure()
+    mechanism_figure()
     print("wrote", sorted(p.name for p in FIGURES.glob("*.png")))
 
 
