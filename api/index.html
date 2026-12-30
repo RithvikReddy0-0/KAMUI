@@ -24304,8 +24304,8 @@ feature index is out of range.</p>
 <p>Monosemantic features rarely fire in isolation — related features (e.g. the
 products of feature splitting) tend to co-occur.  This returns the
 <strong>co-activation density</strong> matrix <code>M</code> where::</p>
-<div class="language-text highlight"><pre><span></span><code>M[i, j] = fraction of tokens on which features i and j are both active
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>M[i, j] = fraction of tokens on which features i and j are both active
+</span></code></pre></div>
 <p><code>M</code> is symmetric and its diagonal <code>M[i, i]</code> is feature <code>i</code>'s own firing
 density (as in <code>sae_feature_metrics</code>).  A dead feature yields a zero row and
 column.  Read <code>M</code> alongside <code>interpret_features</code>: the profiles say what
@@ -24547,8 +24547,8 @@ or a requested feature index is out of range.</p>
 <p>Each SAE feature <em>is</em> a direction in activation space — a row of <code>W_dec</code>.
 This returns the symmetric matrix <code>S</code> of cosine similarities between those
 directions::</p>
-<div class="language-text highlight"><pre><span></span><code>S[i, j] = cos(W_dec[i], W_dec[j])  in [-1, 1]
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>S[i, j] = cos(W_dec[i], W_dec[j])  in [-1, 1]
+</span></code></pre></div>
 <p>The diagonal is <code>1</code> (a direction with itself).  Near-<code>1</code> off-diagonal
 entries flag features that point the same way — the geometric signature of
 feature <em>splitting</em> (one concept spread over several near-parallel features);
@@ -27138,8 +27138,8 @@ by the model downstream?</p>
 
         <p>Build a contrastive steering direction (ActAdd) from example sequences.</p>
 <p>The direction is the difference of mean activations at <code>hook_point</code>::</p>
-<div class="language-text highlight"><pre><span></span><code>d = mean_token(activation | positive) - mean_token(activation | negative)
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>d = mean_token(activation | positive) - mean_token(activation | negative)
+</span></code></pre></div>
 <p>where the mean is taken over every token of every sequence.  Added to the
 residual stream (via <code>FeatureSteerer.steer</code>), <code>d</code> pushes the model toward
 whatever distinguishes the positive prompts from the negative ones — the
