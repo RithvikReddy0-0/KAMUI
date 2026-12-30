@@ -121,3 +121,31 @@ What it does **not** show:
 - A causal test needs an intervention on the similarity itself, such as part (b)'s twin models, or removing the shared variant direction from MLP0's output.
 
 **Next:** part (b) in KAMUI; or an intervention removing the shared direction from MLP0 output. Then the write-up.
+
+## 2026-12-30: Part (b), KAMUI twin models: fails its gate
+
+Script: `b1_twins.py`. Twins: unrelated / mixed / shared / normalized statistics between a word's two forms, same initial weights per seed. The pre-registered gate requires 90% same-form lookup accuracy before any cross-form T is looked at. **No cross-form T was computed at any point.**
+
+**Gate attempts (same-form accuracy only; chance = 1/40 = 0.025)**
+
+| Setup | Steps | Same-form accuracy |
+|---|---|---|
+| Statistics and lookup mixed in one row, 4 queries per row | 3,000 | about 0.025 for each twin |
+| Same, with learned or rotary positions, 4 or 8 pairs, lr 1e-3 or 3e-3 | 5,000 to 8,000 | about 0.025 |
+| Statistics rows and lookup rows separate, half each, 8 queries per lookup row | 1,500 | about 0.025 for each twin |
+| Lookup rows only (no statistics), plain AdamW lr 1e-3 | 8,000 | jumps at about 3,000 steps, plateaus at **0.30** |
+| Half statistics rows, lr 1e-3 or 3e-3 | 10,000 | about 0.025 |
+
+**Is it a KAMUI bug?** No. `b0_induction_check.py` trains KAMUI and a same-size TransformerLens model on plain repeated sequences. Both learn induction within 500 steps (second-half loss 0.028 and 0.011; chance 4.16). This is also the **first evidence that KAMUI can form induction at all**: the README's and notebook 05's null results came from their data, not from the code.
+
+**Why it fails:**
+- Lookup offers 8 rewarded tokens per lookup row; plain induction offers 16 per sequence.
+- The statistics rows, which are exactly what the twins vary, stop lookup from forming within 10,000 steps. They teach "after a word comes its successor", which competes with "after a key comes its value".
+
+**Conclusion, per the pre-registration: part (b) is a failed setup, not evidence.** P3 and P4 are untested. Tuning stopped here, to avoid adjusting until something passed.
+
+**What could rescue it:**
+- More compute: a bigger model and more steps on a Colab GPU. That's also the first real use of KAMUI's GPU path.
+- A redesign where the statistics don't compete with lookup: for example, statistics that go *before* the word (its predecessors) instead of after.
+
+Either would be a new attempt, and should be pre-registered as an amendment before running.

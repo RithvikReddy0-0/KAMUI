@@ -1,0 +1,30 @@
+{
+ "steps": 1500,
+ "seeds": 1,
+ "runs": [
+  {
+   "twin": "unrelated",
+   "seed": 0,
+   "seconds": 54.5,
+   "same_accuracy": 0.020999999716877937
+  },
+  {
+   "twin": "mixed",
+   "seed": 0,
+   "seconds": 68.2,
+   "same_accuracy": 0.019999999552965164
+  },
+  {
+   "twin": "shared",
+   "seed": 0,
+   "seconds": 291.0,
+   "same_accuracy": 0.02500000037252903
+  },
+  {
+   "twin": "normalized",
+   "seed": 0,
+   "seconds": 170.6,
+   "same_accuracy": 0.023000000044703484
+  }
+ ]
+}
