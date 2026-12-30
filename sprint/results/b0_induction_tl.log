@@ -1,0 +1,6 @@
+tl step 500: second-half loss 0.011 (24s)
+tl step 1000: second-half loss 0.005 (51s)
+tl step 1500: second-half loss 0.003 (81s)
+tl step 2000: second-half loss 0.002 (110s)
+tl step 2500: second-half loss 0.002 (143s)
+tl step 3000: second-half loss 0.001 (172s)

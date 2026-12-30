@@ -1,0 +1,8 @@
+lookup lr=0.001 step 1000: loss 3.203  query accuracy 0.026  (63s)
+lookup lr=0.001 step 2000: loss 3.192  query accuracy 0.043  (119s)
+lookup lr=0.001 step 3000: loss 2.895  query accuracy 0.156  (176s)
+lookup lr=0.001 step 4000: loss 2.695  query accuracy 0.228  (232s)
+lookup lr=0.001 step 5000: loss 2.616  query accuracy 0.262  (288s)
+lookup lr=0.001 step 6000: loss 2.543  query accuracy 0.265  (343s)
+lookup lr=0.001 step 7000: loss 2.493  query accuracy 0.303  (398s)
+lookup lr=0.001 step 8000: loss 2.444  query accuracy 0.301  (452s)
